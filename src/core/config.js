@@ -13,7 +13,7 @@ export function rng(seed) {
   };
 }
 export const DISC = {
-  snowboard: { label: 'Snowboard', icon: '🏂', col: '#22c55e' },
-  ski: { label: 'Ski', icon: '⛷️', col: '#3b82f6' },
-  wingsuit: { label: 'Wingsuit', icon: '🪂', col: '#f97316' },
+  snowboard: { label: 'Snowboard', col: '#3e5b6b' },
+  ski: { label: 'Ski', col: '#2e4a66' },
+  wingsuit: { label: 'Wingsuit', col: '#6b7b87' },
 };

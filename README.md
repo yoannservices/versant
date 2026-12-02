@@ -1,4 +1,6 @@
-# Steep Peaks
+# Versant
+
+> Ancien nom : Steep Peaks. Le dossier et les clés de sauvegarde gardent l’ancien nom.
 
 Sports de montagne en monde ouvert : on dévale une grande chaîne enneigée (rayon d'environ 3 km, générée par code) en **snowboard**, en **ski** ou en **wingsuit**, on s'entraîne dans un snowpark et on enchaîne des défis chronométrés pour gagner des médailles, de l'XP et du matériel.
 
@@ -42,7 +44,7 @@ Manette supportée (sticks, A saut, B/X/Y grabs, LB/RB changer de discipline).
 Servir le dossier `web/` puis ouvrir `loisirs/steep-peaks/index.html` :
 
 ```
-npx http-server . -p 5180 -c-1
+npx --yes http-server . -p 5180 -c-1 -o
 ```
 
 ## Arborescence
@@ -65,6 +67,8 @@ Résumé de ce que fait le code, tenu à jour à chaque modification : le lire s
 - **Personnages** : `skier_low_poly_character.glb` et `low_poly_snowboarder.glb`, découpés en articulations (`src/player/character.js`).
 - **Caméras (C, `src/camera/followcam.js`)** : Vue 3e personne, Vue subjective, Caméra libre (ZQSD, Espace/Maj, glisser pour regarder).
 - **Sauvegarde** : `steepPeaks.v1`.
+- **DA** : carte topographique d’alpinisme. Blanc neige, gris ardoise (`#4f5f6d`), rouge de secours (`#b3262c`) en accent rare. Polices : Archivo (secours Helvetica/Arial). Courbes de niveau tracées à partir du relief réel (`src/ui/topo.js`, partagé par l’accueil et la carte). Styles : `src/ui/style.css`. Pas de décor vectoriel, pas d’image.
+- **Accueil** : ouvert au lancement (`home.show()` dans `src/main.js`), le jeu est figé tant qu’il est ouvert. Départs numérotés sur la carte, liste des défis à droite (`src/ui/home.js`). Échap le ferme ; « Réglages » ouvre l’onglet Réglages du menu. Le HUD commun est désactivé (`data-hk-skip="map compass pause"` dans `index.html`).
 
 ## Crédits des modèles 3D
 

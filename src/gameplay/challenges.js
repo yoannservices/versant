@@ -5,14 +5,14 @@ import { prog } from './progression.js';
 import { PARK, summits, pois, descend, heightAt, planeY } from '../world/heightmap.js';
 
 const MEDALS = ['—', '🥉', '🥈', '🥇'], XP = [0, 200, 400, 700];
-const COL = { snowboard: 0x22c55e, ski: 0x3b82f6, wingsuit: 0xf97316 };
+const COL = { snowboard: 0x3e5b6b, ski: 0x2e4a66, wingsuit: 0x6b7b87 };
 
-function label(text, color = '#e2e8f0') {
+function label(text, color = '#13202c') {
   const c = document.createElement('canvas');
   c.width = 512; c.height = 96;
   const g = c.getContext('2d');
-  g.fillStyle = 'rgba(15,15,19,0.75)'; g.beginPath(); g.roundRect(0, 8, 512, 80, 18); g.fill();
-  g.fillStyle = color; g.font = '600 40px Inter, system-ui, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillStyle = 'rgba(255,255,255,0.94)'; g.beginPath(); g.roundRect(0, 8, 512, 80, 4); g.fill();
+  g.fillStyle = color; g.font = '800 40px Archivo, system-ui, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
   g.fillText(text, 256, 50);
   const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false }));
   s.scale.set(36, 6.75, 1);
@@ -45,7 +45,7 @@ function buildDefs() {
 
 export class Challenges {
   constructor(scene, player, tricks, hud, audio) {
-    Object.assign(this, { player, tricks, hud, audio, active: null, cool: 0 });
+    Object.assign(this, { player, tricks, hud, audio, active: null, cool: 0, lock: null });
     this.defs = buildDefs();
     for (const d of this.defs) {
       d.col = COL[d.disc];
@@ -67,6 +67,8 @@ export class Challenges {
     scene.add(g);
   }
 
+  // Jouer ou téléportation : aucun défi tant qu'on n'a pas quitté le point d'arrivée (60 m)
+  lockAt(x, z) { this.lock = x == null ? null : { x, z }; }
   best(id) { return data.challenges[id]; }
   medalFor(d, v) {
     const m = d.medals, better = d.type === 'chrono' || d.type === 'free' ? (a, b) => a <= b : (a, b) => a >= b;
@@ -135,6 +137,7 @@ export class Challenges {
       }
     }
     if (p.mode === 'ragdoll') return;
+    if (this.lock && Math.hypot(p.pos.x - this.lock.x, p.pos.z - this.lock.z) > 60) this.lock = null;
     if (a) {
       a.t += dt; const d = a.d;
       if (d.type === 'chrono') {
@@ -148,7 +151,7 @@ export class Challenges {
       return;
     }
     for (const d of this.defs) {
-      if (Math.hypot(p.pos.x - d.start.x, p.pos.z - d.start.z) > 16 || Math.abs(p.pos.y - d.start.y) > 30) continue;
+      if (this.lock || Math.hypot(p.pos.x - d.start.x, p.pos.z - d.start.z) > 16 || Math.abs(p.pos.y - d.start.y) > 30) continue;
       if (d.disc === 'wingsuit') { if (p.mode === 'wing') this.start(d); else if (this.cool < 0) { this.hud.toast(`${d.name} : saute en wingsuit (touche 3)`); this.cool = 6; } }
       else if (p.disc === d.disc && p.mode !== 'wing' && p.mode !== 'chute') { if (p.speed > 2) this.start(d); }
       else if (this.cool < 0 && p.disc !== d.disc) { this.hud.toast(`${d.name} : passe en ${DISC[d.disc].label}`); this.cool = 6; }

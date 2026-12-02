@@ -17,6 +17,7 @@ import { prog } from './gameplay/progression.js';
 import { HUD } from './ui/hud.js';
 import { MapView } from './ui/map.js';
 import { createWheel } from './ui/wheel.js';
+import { Home } from './ui/home.js';
 import { Audio } from './audio/audio.js';
 
 const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
@@ -35,7 +36,7 @@ player.ctx.challenges = challenges; tricks.hud = hud; tricks.audio = audio;
 const cam = new FollowCam(camera, character);
 
 const teleport = (t) => {
-  challenges.cancel();
+  challenges.cancel(); challenges.lockAt(null);
   const h = t.heading ?? downhillHeading(t.x, t.z);
   player.spawn(t.x, t.z, h, t.disc && t.disc !== 'wingsuit' ? t.disc : player.groundDisc);
   camera.position.set(t.x, heightAt(t.x, t.z) + 4, t.z);
@@ -49,6 +50,12 @@ hud.hooks = {
   equip: () => { player.refreshStats(); },
   goto: (id) => { const d = challenges.defs.find((x) => x.id === id); if (d) { hud.hide(); teleport({ x: d.start.x + 8, z: d.start.z + 8, disc: d.disc }); } },
 };
+// accueil : plan du massif, choix des défis ; le jeu est figé tant qu'il est ouvert
+const home = new Home(challenges.defs, {
+  play: () => { home.hide(); challenges.lockAt(player.pos.x, player.pos.z); },
+  go: (id) => { home.hide(); hud.hooks.goto(id); },
+  settings: () => hud.show('reglages'),
+});
 prog.onLevel = (lvl, unlocked) => { hud.toast(`Niveau ${lvl} ! ${unlocked.length ? 'Débloqué : ' + unlocked.map((u) => u.name).join(', ') : ''}`); audio.ding(8); };
 
 // point de départ : dernière position sauvegardée ou premier sommet
@@ -78,9 +85,15 @@ addEventListener('resize', () => { renderer.setSize(innerWidth, innerHeight); ca
 document.addEventListener('visibilitychange', () => document.hidden && save());
 
 function controls() {
-  if (pressed('escape') || pressed('p')) { map.open ? map.hide() : hud.toggle(); }
-  if (pressed('m')) { hud.open ? 0 : map.toggle(); }
-  if (hud.open || map.open) return;
+  const esc = pressed('escape');
+  if (esc || pressed('p')) {
+    if (hud.open) hud.hide();
+    else if (map.open) map.hide();
+    else if (home.open) { if (esc) home.hide(); }
+    else hud.show();
+  }
+  if (pressed('m') && !home.open && !hud.open) map.toggle();
+  if (hud.open || map.open || home.open) return;
   if (pressed('1')) player.switchTo('snowboard');
   if (pressed('2')) player.switchTo('ski');
   if (pressed('3')) player.switchTo('wingsuit');
@@ -103,7 +116,7 @@ function frame() {
   requestAnimationFrame(frame);
   const rdt = Math.min(clock.getDelta(), 0.05), dt = rdt * slow;
   poll(); controls();
-  const paused = hud.open || map.open;
+  const paused = hud.open || map.open || home.open;
   // roue des disciplines : Tab maintenu, le temps ralentit
   if (!paused && held('tab') && !wheel.isOpen) { wheel.setCurrent(player.disc); wheel.show(); }
   else if (wheel.isOpen && (paused || !held('tab'))) wheel.close(!paused);
@@ -131,9 +144,10 @@ function frame() {
   audio.update(dt, player, weather.cur, avalanche);
   camera.getWorldDirection(fwd);
   hud.update({ p: player, tricks, sky, weather, chal: challenges, bearing: Math.atan2(fwd.x, -fwd.z), risk });
-  renderer.render(scene, camera);
+  if (!home.open) renderer.render(scene, camera); // accueil opaque : inutile de dessiner le monde derrière
   endFrame();
 }
 hud.ready();
+home.show();
 frame();
-window.__sp = { player, terrain, camera, cam, sky, weather, avalanche, tricks, challenges, scene, renderer, teleport, hud, character, map, wheel };
+window.__sp = { player, terrain, camera, cam, sky, weather, avalanche, tricks, challenges, scene, renderer, teleport, hud, character, map, wheel, home };
