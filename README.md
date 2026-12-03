@@ -41,7 +41,7 @@ Manette supportée (sticks, A saut, B/X/Y grabs, LB/RB changer de discipline).
 
 ## Lancer
 
-Servir le dossier `web/` puis ouvrir `loisirs/steep-peaks/index.html` :
+Servir le dossier `web/` puis ouvrir `loisirs/versant/index.html` :
 
 ```
 npx --yes http-server . -p 5180 -c-1 -o
