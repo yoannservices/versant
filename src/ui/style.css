@@ -170,6 +170,11 @@ html.ui-mini body:not(.home) .ui-bar { opacity: 0; pointer-events: none; visibil
 #ui.menu-ouvert > :not(#menu), #ui.carte-ouverte > :not(#map), #ui.chute > :not(#crash) { display: none !important; }
 
 /* Mobile : une colonne, la liste sous la carte, rien de coupé */
+/* fenêtre moyenne : la boussole centrée recouvrait la case Niveau, elle passe sur une deuxième ligne */
+@media (max-width: 1500px) {
+  #top { top: 62px; }
+  #toasts { top: 112px; }
+}
 @media (max-width: 900px) {
   #accueil { grid-template-columns: 1fr; grid-template-rows: auto auto auto; overflow-y: auto; }
   .ac-gauche { padding: 32px 16px 16px; border-right: 0; }
