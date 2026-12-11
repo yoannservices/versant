@@ -197,3 +197,8 @@ html.ui-mini body:not(.home) .ui-bar { opacity: 0; pointer-events: none; visibil
 :root{--papier:#10161b;--gris-clair:#19222a;--ardoise:#8fa3b5;--encre:#e6edf2;--secours:#c4685f;--texte-doux:#93a3b0;--trait:#26333d}
 body{color-scheme:dark}.ac-noir,.fo-close,.choix button.on{color:#10161b}
 .ac-topo,#map canvas{filter:invert(.9) hue-rotate(180deg)}
+
+/* ---------- 2026-12-11 : affichage en jeu allégé ---------- */
+#ui #top{display:none!important}
+#ui #tl,#ui #tr,#ui #bl,#ui #br{background:rgba(10,12,16,.55)!important;border-color:transparent!important;box-shadow:none!important;border-radius:12px}
+#ui #tr{transform:scale(.78);transform-origin:right top;opacity:.85}
