@@ -27,7 +27,7 @@ export class Home {
     this.el.innerHTML = `
       <section class="ac-gauche">
         <p class="ac-k">Carte du massif</p>
-        <h1>Versant</h1>
+        <h1><small class="genre" style="display:block;font-size:max(14px,.32em);letter-spacing:.04em;line-height:1.6">Ski et snowboard</small>Versant</h1>
         <p class="ac-texte">Descentes chronométrées, figures et vols. Choisissez un départ sur la carte ou dans la liste.</p>
         <div class="ac-btns"><button type="button" class="ac-go" data-act="jouer">Jouer</button><button type="button" class="ac-sec" data-act="reglages">Réglages</button></div>
       </section>

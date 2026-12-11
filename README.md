@@ -1,4 +1,4 @@
-# Versant
+# Ski et snowboard – Versant
 
 > Ancien nom : Steep Peaks. Le dossier et les clés de sauvegarde gardent l’ancien nom.
 
@@ -41,7 +41,7 @@ Manette supportée (sticks, A saut, B/X/Y grabs, LB/RB changer de discipline).
 
 ## Lancer
 
-Servir le dossier `web/` puis ouvrir `loisirs/versant/index.html` :
+Servir le dossier `web/` puis ouvrir `loisirs/ski-snowboard-versant/index.html` :
 
 ```
 npx --yes http-server . -p 5180 -c-1 -o
@@ -73,3 +73,7 @@ Résumé de ce que fait le code, tenu à jour à chaque modification : le lire s
 ## Crédits des modèles 3D
 
 Skieur et snowboardeur : voir `assets/models/CREDITS.md` (CC-BY, Sketchfab).
+
+
+## Interface (2026-12-11)
+Thème sombre et calme (bloc daté à la fin de la feuille de style).
