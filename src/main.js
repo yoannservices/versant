@@ -56,6 +56,7 @@ const home = new Home(challenges.defs, {
   go: (id) => { home.hide(); hud.hooks.goto(id); },
   settings: () => hud.show('reglages'),
 });
+window.__pauseOpen = () => hud.open && !home.open; // assets/site.js : menu Projets en pause seulement
 prog.onLevel = (lvl, unlocked) => { hud.toast(`Niveau ${lvl} ! ${unlocked.length ? 'Débloqué : ' + unlocked.map((u) => u.name).join(', ') : ''}`); audio.ding(8); };
 
 // point de départ : dernière position sauvegardée ou premier sommet
